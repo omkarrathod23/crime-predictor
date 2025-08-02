@@ -7,7 +7,7 @@ import re
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
-def load_crime_data(folder_path=None):
+def load_data(folder_path=None):
     """
     Load and merge all CSV files in the given folder, clean, and explore the dataset.
     - Standardizes column names (lowercase, underscores)
@@ -50,4 +50,4 @@ def load_crime_data(folder_path=None):
     return df
 
 if __name__ == "__main__":
-    df = load_crime_data() 
+    df = load_data() 

@@ -7,13 +7,29 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import random
 import joblib
+import logging
+from pathlib import Path
 from models.model import predict_crime_type
 from src.eda import load_data
 from sklearn.cluster import KMeans
 import folium
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('logs/app.log'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# Create logs directory if it doesn't exist
+Path('logs').mkdir(exist_ok=True)
+
 app = Flask(__name__, template_folder='src/templates')
-app.secret_key = 'your_secret_key'  # Change this in production
+app.secret_key = 'your_secret_key_change_this_in_production'  # Change this in production
 
 DATA_PATH = os.path.join('data', 'rasayani_crime_dataset')
 STATIC_IMG_PATH = os.path.join('static', 'images')
@@ -459,5 +475,35 @@ def logout():
     session.clear()
     return redirect(url_for('login'))
 
+@app.errorhandler(404)
+def not_found_error(error):
+    return render_template('404.html'), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    logger.error(f"Internal server error: {error}")
+    return render_template('500.html'), 500
+
 if __name__ == '__main__':
-    app.run(debug=True) 
+    try:
+        logger.info("Starting Crime Management System...")
+        logger.info("Access the application at: http://localhost:5000")
+        logger.info("Default credentials: username=rasayani, password=rasayani123")
+        
+        # Check if required files exist
+        required_files = [
+            'data/rasayani_crime_dataset/rasayani_crime_dataset_corrected.csv',
+            'models/crime_type_rf.joblib'
+        ]
+        
+        for file_path in required_files:
+            if not Path(file_path).exists():
+                logger.error(f"Required file not found: {file_path}")
+                logger.error("Please run: python setup.py")
+                exit(1)
+        
+        app.run(host='0.0.0.0', port=5000, debug=True)
+        
+    except Exception as e:
+        logger.error(f"Failed to start application: {e}")
+        exit(1) 
