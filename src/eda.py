@@ -159,8 +159,8 @@ def main():
     plot_weapon_usage(df, save=True)
 
 if __name__ == "__main__":
-    from data_loader import load_crime_data
-    df = load_crime_data()
+    from data_loader import load_data
+    df = load_data()
     plot_crime_types(df, save=True)
     plot_crime_by_location(df, save=True)
     plot_crime_trend(df, date_col='date', freq='M', save=True)

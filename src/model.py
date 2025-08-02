@@ -108,7 +108,7 @@ def test_crime_type_model(model, X_test, y_test):
     print(f"Accuracy: {accuracy_score(y_test, y_pred):.3f}")
 
 if __name__ == "__main__":
-    from data_loader import load_crime_data
-    df = load_crime_data()
+    from data_loader import load_data
+df = load_data()
     model, X_test, y_test = train_crime_type_model(df, save_path=os.path.join(MODEL_DIR, 'crime_type_rf.joblib'))
     test_crime_type_model(model, X_test, y_test) 
